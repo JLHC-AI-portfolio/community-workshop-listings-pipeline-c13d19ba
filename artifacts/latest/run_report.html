@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Community Workshop Pipeline Run Summary</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1f2a2d;
+        --muted: #5b6769;
+        --accent: #0d6c5b;
+        --accent-soft: #e4f1ee;
+        --paper: #f7f3ec;
+        --card: #fffdf9;
+        --line: #d6ddd7;
+        --fail: #9d3d2e;
+      }
+      body {
+        margin: 0;
+        font-family: Georgia, serif;
+        color: var(--ink);
+        background: radial-gradient(circle at top left, #efe7da, var(--paper) 45%);
+      }
+      main {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+      }
+      h1, h2, h3 {
+        margin: 0 0 0.75rem;
+      }
+      p {
+        line-height: 1.6;
+      }
+      .lede {
+        font-size: 1.1rem;
+        max-width: 52rem;
+      }
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0 2rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 1.1rem 1.25rem;
+        box-shadow: 0 8px 24px rgba(31, 42, 45, 0.05);
+      }
+      .metric {
+        font-size: 2rem;
+        color: var(--accent);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      th, td {
+        padding: 0.8rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #eef4ef;
+      }
+      pre {
+        margin: 0;
+        overflow-x: auto;
+        background: #13211f;
+        color: #f6fbfa;
+        padding: 1rem;
+        border-radius: 12px;
+        font-size: 0.9rem;
+      }
+      .trace-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: bold;
+      }
+      .badge.pass {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .badge.fail {
+        background: #f5dfda;
+        color: var(--fail);
+      }
+      ul {
+        margin: 0.5rem 0 0 1.25rem;
+      }
+      .empty-state {
+        color: var(--muted);
+        font-style: italic;
+      }
+      .section {
+        margin-top: 2rem;
+      }
+      .muted {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Community Workshop Pipeline Run Summary</h1>
+      <p class="lede">This report shows the full local workflow: four synthetic sources, one normalized export, visible retry behavior, and an inspectable path from raw evidence to the final row.</p>
+
+      <div class="meta-grid">
+        <div class="card">
+          <h2>Run Timestamp</h2>
+          <div class="metric">2026-04-13T11:37:49+02:00</div>
+          <p class="muted">Local pipeline refresh completed against embedded demo sites.</p>
+        </div>
+        <div class="card">
+          <h2>Base URL</h2>
+          <div class="metric">http://127.0.0.1:56124</div>
+          <p class="muted">The workflow serves only local synthetic fixtures.</p>
+        </div>
+        <div class="card">
+          <h2>Final Rows</h2>
+          <div class="metric">8</div>
+          <p class="muted">Rows written to `artifacts/latest/workshop_catalog.csv` and `artifacts/latest/workshop_catalog.json`.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2>Source Summary</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Source</th>
+              <th>Pattern</th>
+              <th>Raw Rows</th>
+              <th>Final Rows</th>
+              <th>Skipped Rows</th>
+              <th>Retries</th>
+              <th>Extraction Mode</th>
+              <th>Runtime Gap</th>
+            </tr>
+          </thead>
+          <tbody><tr><td>Garden Board</td><td>static_html</td><td>2</td><td>2</td><td>1</td><td>0</td><td>http</td><td>None</td></tr><tr><td>Town Calendar</td><td>paginated_html</td><td>3</td><td>3</td><td>0</td><td>1</td><td>http</td><td>None</td></tr><tr><td>Makerspace Stream</td><td>javascript_rendered</td><td>2</td><td>2</td><td>0</td><td>0</td><td>live_browser</td><td>None</td></tr><tr><td>Member Preview</td><td>cookie_gated</td><td>2</td><td>2</td><td>0</td><td>0</td><td>http</td><td>None</td></tr></tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Evidence To Decision To Output</h2>
+        <p>The workflow keeps a concrete example visible instead of hiding normalization behind a final CSV dump.</p>
+        <div class="trace-grid">
+          <div class="card">
+            <h3>Evidence</h3>
+            <pre>[
+  {
+    &quot;source_slug&quot;: &quot;garden_board&quot;,
+    &quot;title&quot;: &quot;Rain Barrel Basics&quot;,
+    &quot;date_text&quot;: &quot;2026-05-14&quot;,
+    &quot;time_text&quot;: &quot;18:00-19:30&quot;,
+    &quot;location&quot;: &quot;Greenhouse Annex, Maple Bay&quot;,
+    &quot;evidence_excerpt&quot;: &quot;Rain Barrel Basics | 2026-05-14 | 18:00-19:30 | Greenhouse Annex, Maple Bay&quot;
+  },
+  {
+    &quot;source_slug&quot;: &quot;town_calendar&quot;,
+    &quot;title&quot;: &quot;Rain-Barrel Basics&quot;,
+    &quot;date_text&quot;: &quot;May 14, 2026&quot;,
+    &quot;time_text&quot;: &quot;6:00 PM - 7:30 PM&quot;,
+    &quot;location&quot;: &quot;Greenhouse Annex, Maple Bay&quot;,
+    &quot;evidence_excerpt&quot;: &quot;Rain-Barrel Basics | May 14, 2026 | 6:00 PM - 7:30 PM | Greenhouse Annex, Maple Bay&quot;
+  }
+]</pre>
+          </div>
+          <div class="card">
+            <h3>Decision</h3>
+            <pre>{
+  &quot;dedupe_key&quot;: &quot;rain barrel basics|2026-05-14|greenhouse-annex&quot;,
+  &quot;merge_reason&quot;: &quot;Merged on normalized title, local day, and venue after punctuation cleanup.&quot;,
+  &quot;kept_delivery_mode&quot;: &quot;in-person&quot;,
+  &quot;merged_tags&quot;: [
+    &quot;beginner&quot;,
+    &quot;build&quot;,
+    &quot;sustainability&quot;,
+    &quot;water&quot;
+  ],
+  &quot;merged_sources&quot;: [
+    &quot;garden_board&quot;,
+    &quot;town_calendar&quot;
+  ]
+}</pre>
+          </div>
+          <div class="card">
+            <h3>Final Output Row</h3>
+            <pre>{
+  &quot;record_id&quot;: &quot;workshop-20260514-rain-barrel-basics&quot;,
+  &quot;dedupe_key&quot;: &quot;rain barrel basics|2026-05-14|greenhouse-annex&quot;,
+  &quot;title&quot;: &quot;Rain Barrel Basics&quot;,
+  &quot;instructor&quot;: &quot;Mara Lee&quot;,
+  &quot;start_at&quot;: &quot;2026-05-14T18:00:00-05:00&quot;,
+  &quot;end_at&quot;: &quot;2026-05-14T19:30:00-05:00&quot;,
+  &quot;timezone&quot;: &quot;America/Chicago&quot;,
+  &quot;venue&quot;: &quot;Greenhouse Annex&quot;,
+  &quot;city&quot;: &quot;Maple Bay&quot;,
+  &quot;delivery_mode&quot;: &quot;in-person&quot;,
+  &quot;price_text&quot;: &quot;Free&quot;,
+  &quot;availability&quot;: &quot;open&quot;,
+  &quot;tags&quot;: [
+    &quot;beginner&quot;,
+    &quot;build&quot;,
+    &quot;sustainability&quot;,
+    &quot;water&quot;
+  ],
+  &quot;source_slugs&quot;: [
+    &quot;garden_board&quot;,
+    &quot;town_calendar&quot;
+  ],
+  &quot;source_patterns&quot;: [
+    &quot;paginated_html&quot;,
+    &quot;static_html&quot;
+  ],
+  &quot;source_urls&quot;: [
+    &quot;/paginated/page-1.html#town-calendar-rain-barrel&quot;,
+    &quot;/static/index.html#garden-board-rain-barrel&quot;
+  ],
+  &quot;source_event_ids&quot;: [
+    &quot;garden-board-rain-barrel&quot;,
+    &quot;town-calendar-rain-barrel&quot;
+  ],
+  &quot;notes&quot;: &quot;Bring a recycled lid if you want to test drill spacing.&quot;,
+  &quot;merge_reason&quot;: &quot;Merged on normalized title, local day, and venue after punctuation cleanup.&quot;,
+  &quot;provenance&quot;: [
+    {
+      &quot;source_slug&quot;: &quot;garden_board&quot;,
+      &quot;source_event_id&quot;: &quot;garden-board-rain-barrel&quot;,
+      &quot;title&quot;: &quot;Rain Barrel Basics&quot;,
+      &quot;date_text&quot;: &quot;2026-05-14&quot;,
+      &quot;time_text&quot;: &quot;18:00-19:30&quot;,
+      &quot;location&quot;: &quot;Greenhouse Annex, Maple Bay&quot;,
+      &quot;delivery_mode&quot;: &quot;In-person&quot;,
+      &quot;price_text&quot;: &quot;Free&quot;,
+      &quot;seats_text&quot;: &quot;12 spots left&quot;,
+      &quot;tags&quot;: [
+        &quot;sustainability&quot;,
+        &quot;beginner&quot;
+      ],
+      &quot;detail_url&quot;: &quot;/static/index.html#garden-board-rain-barrel&quot;,
+      &quot;evidence_excerpt&quot;: &quot;Rain Barrel Basics | 2026-05-14 | 18:00-19:30 | Greenhouse Annex, Maple Bay&quot;,
+      &quot;extraction_mode&quot;: &quot;http&quot;,
+      &quot;runtime_gap&quot;: &quot;&quot;
+    },
+    {
+      &quot;source_slug&quot;: &quot;town_calendar&quot;,
+      &quot;source_event_id&quot;: &quot;town-calendar-rain-barrel&quot;,
+      &quot;title&quot;: &quot;Rain-Barrel Basics&quot;,
+      &quot;date_text&quot;: &quot;May 14, 2026&quot;,
+      &quot;time_text&quot;: &quot;6:00 PM - 7:30 PM&quot;,
+      &quot;location&quot;: &quot;Greenhouse Annex, Maple Bay&quot;,
+      &quot;delivery_mode&quot;: &quot;In person&quot;,
+      &quot;price_text&quot;: &quot;Free&quot;,
+      &quot;seats_text&quot;: &quot;Community signup&quot;,
+      &quot;tags&quot;: [
+        &quot;water&quot;,
+        &quot;build&quot;
+      ],
+      &quot;detail_url&quot;: &quot;/paginated/page-1.html#town-calendar-rain-barrel&quot;,
+      &quot;evidence_excerpt&quot;: &quot;Rain-Barrel Basics | May 14, 2026 | 6:00 PM - 7:30 PM | Greenhouse Annex, Maple Bay&quot;,
+      &quot;extraction_mode&quot;: &quot;http&quot;,
+      &quot;runtime_gap&quot;: &quot;&quot;
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Skipped Rows And Parse Notes</h2>
+        <p>The pipeline keeps malformed fixture rows visible instead of silently dropping them.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Source</th>
+              <th>Notice Type</th>
+              <th>Location</th>
+              <th>Message</th>
+              <th>Evidence Excerpt</th>
+            </tr>
+          </thead>
+          <tbody><tr><td>Garden Board</td><td>skipped_row</td><td>garden-board-missing-time</td><td>Skipped row because required fields were missing: time.</td><td>Compost Bin Tune-Up with Lena Ortiz 2026-05-25 Tool Shed Corner, Maple Bay In-person Free Drop-in preview compost This fixture is intentionally incomplete so the parser records a skipped row. Details</td></tr></tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Validation</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>Status</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody><tr><td>source coverage</td><td><span class='badge pass'>pass</span></td><td>Observed sources: garden_board, makerspace_stream, member_preview, town_calendar</td></tr><tr><td>required fields</td><td><span class='badge pass'>pass</span></td><td>All normalized rows carry required fields.</td></tr><tr><td>time ranges</td><td><span class='badge pass'>pass</span></td><td>Every workshop ends after it starts.</td></tr><tr><td>unique exported ids</td><td><span class='badge pass'>pass</span></td><td>Record ids are unique after normalization.</td></tr><tr><td>unique dedupe keys</td><td><span class='badge pass'>pass</span></td><td>Dedupe keys are unique after merging.</td></tr></tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Normalized Output Preview</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Start</th>
+              <th>Venue</th>
+              <th>Mode</th>
+              <th>Source Slugs</th>
+            </tr>
+          </thead>
+          <tbody><tr><td>Rain Barrel Basics</td><td>2026-05-14T18:00:00-05:00</td><td>Greenhouse Annex</td><td>in-person</td><td>garden_board, town_calendar</td></tr><tr><td>Seed Saving Circle</td><td>2026-05-18T19:00:00-05:00</td><td>Library Nook</td><td>in-person</td><td>town_calendar</td></tr><tr><td>Balcony Herb Garden Lab</td><td>2026-05-20T17:30:00-05:00</td><td>Sunroom Studio</td><td>hybrid</td><td>garden_board</td></tr><tr><td>Window Box Pollinators</td><td>2026-05-22T17:30:00-05:00</td><td>Courtyard Bench</td><td>outdoor</td><td>town_calendar</td></tr><tr><td>Intro to Zine Layouts</td><td>2026-05-24T14:00:00-05:00</td><td>Maker Loft</td><td>remote-friendly</td><td>makerspace_stream</td></tr><tr><td>Low-Waste Gift Wrap</td><td>2026-05-27T18:30:00-05:00</td><td>Commons Table</td><td>in-person</td><td>makerspace_stream</td></tr><tr><td>Knife Skills for Potluck Prep</td><td>2026-05-29T18:00:00-05:00</td><td>Kitchen Studio</td><td>in-person</td><td>member_preview</td></tr><tr><td>Jam Jar Label Design</td><td>2026-06-02T17:00:00-05:00</td><td>Print Corner</td><td>in-person</td><td>member_preview</td></tr></tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Runtime Gaps</h2>
+        <p class='empty-state'>No runtime gaps were recorded for this run.</p>
+      </section>
+    </main>
+  </body>
+</html>

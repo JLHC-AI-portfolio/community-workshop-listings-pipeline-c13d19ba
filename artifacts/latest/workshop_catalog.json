@@ -1,0 +1,455 @@
+{
+  "generated_at": "2026-04-13T11:37:49+02:00",
+  "record_count": 8,
+  "records": [
+    {
+      "record_id": "workshop-20260514-rain-barrel-basics",
+      "dedupe_key": "rain barrel basics|2026-05-14|greenhouse-annex",
+      "title": "Rain Barrel Basics",
+      "instructor": "Mara Lee",
+      "start_at": "2026-05-14T18:00:00-05:00",
+      "end_at": "2026-05-14T19:30:00-05:00",
+      "timezone": "America/Chicago",
+      "venue": "Greenhouse Annex",
+      "city": "Maple Bay",
+      "delivery_mode": "in-person",
+      "price_text": "Free",
+      "availability": "open",
+      "tags": [
+        "beginner",
+        "build",
+        "sustainability",
+        "water"
+      ],
+      "source_slugs": [
+        "garden_board",
+        "town_calendar"
+      ],
+      "source_patterns": [
+        "paginated_html",
+        "static_html"
+      ],
+      "source_urls": [
+        "/paginated/page-1.html#town-calendar-rain-barrel",
+        "/static/index.html#garden-board-rain-barrel"
+      ],
+      "source_event_ids": [
+        "garden-board-rain-barrel",
+        "town-calendar-rain-barrel"
+      ],
+      "notes": "Bring a recycled lid if you want to test drill spacing.",
+      "merge_reason": "Merged on normalized title, local day, and venue after punctuation cleanup.",
+      "provenance": [
+        {
+          "source_slug": "garden_board",
+          "source_event_id": "garden-board-rain-barrel",
+          "title": "Rain Barrel Basics",
+          "date_text": "2026-05-14",
+          "time_text": "18:00-19:30",
+          "location": "Greenhouse Annex, Maple Bay",
+          "delivery_mode": "In-person",
+          "price_text": "Free",
+          "seats_text": "12 spots left",
+          "tags": [
+            "sustainability",
+            "beginner"
+          ],
+          "detail_url": "/static/index.html#garden-board-rain-barrel",
+          "evidence_excerpt": "Rain Barrel Basics | 2026-05-14 | 18:00-19:30 | Greenhouse Annex, Maple Bay",
+          "extraction_mode": "http",
+          "runtime_gap": ""
+        },
+        {
+          "source_slug": "town_calendar",
+          "source_event_id": "town-calendar-rain-barrel",
+          "title": "Rain-Barrel Basics",
+          "date_text": "May 14, 2026",
+          "time_text": "6:00 PM - 7:30 PM",
+          "location": "Greenhouse Annex, Maple Bay",
+          "delivery_mode": "In person",
+          "price_text": "Free",
+          "seats_text": "Community signup",
+          "tags": [
+            "water",
+            "build"
+          ],
+          "detail_url": "/paginated/page-1.html#town-calendar-rain-barrel",
+          "evidence_excerpt": "Rain-Barrel Basics | May 14, 2026 | 6:00 PM - 7:30 PM | Greenhouse Annex, Maple Bay",
+          "extraction_mode": "http",
+          "runtime_gap": ""
+        }
+      ]
+    },
+    {
+      "record_id": "workshop-20260518-seed-saving-circle",
+      "dedupe_key": "seed saving circle|2026-05-18|library-nook",
+      "title": "Seed Saving Circle",
+      "instructor": "Amina Cole",
+      "start_at": "2026-05-18T19:00:00-05:00",
+      "end_at": "2026-05-18T20:00:00-05:00",
+      "timezone": "America/Chicago",
+      "venue": "Library Nook",
+      "city": "Maple Bay",
+      "delivery_mode": "in-person",
+      "price_text": "Free",
+      "availability": "open",
+      "tags": [
+        "seeds",
+        "swap"
+      ],
+      "source_slugs": [
+        "town_calendar"
+      ],
+      "source_patterns": [
+        "paginated_html"
+      ],
+      "source_urls": [
+        "/paginated/page-1.html#town-calendar-seed-circle"
+      ],
+      "source_event_ids": [
+        "town-calendar-seed-circle"
+      ],
+      "notes": "Bring one envelope if you want to trade cuttings.",
+      "merge_reason": "Direct normalization without duplicate merge.",
+      "provenance": [
+        {
+          "source_slug": "town_calendar",
+          "source_event_id": "town-calendar-seed-circle",
+          "title": "Seed Saving Circle",
+          "date_text": "May 18, 2026",
+          "time_text": "7:00 PM - 8:00 PM",
+          "location": "Library Nook, Maple Bay",
+          "delivery_mode": "In person",
+          "price_text": "Free",
+          "seats_text": "18 spots left",
+          "tags": [
+            "seeds",
+            "swap"
+          ],
+          "detail_url": "/paginated/page-1.html#town-calendar-seed-circle",
+          "evidence_excerpt": "Seed Saving Circle | May 18, 2026 | 7:00 PM - 8:00 PM | Library Nook, Maple Bay",
+          "extraction_mode": "http",
+          "runtime_gap": ""
+        }
+      ]
+    },
+    {
+      "record_id": "workshop-20260520-balcony-herb-garden-lab",
+      "dedupe_key": "balcony herb garden lab|2026-05-20|sunroom-studio",
+      "title": "Balcony Herb Garden Lab",
+      "instructor": "Niko Park",
+      "start_at": "2026-05-20T17:30:00-05:00",
+      "end_at": "2026-05-20T19:00:00-05:00",
+      "timezone": "America/Chicago",
+      "venue": "Sunroom Studio",
+      "city": "Maple Bay",
+      "delivery_mode": "hybrid",
+      "price_text": "$10",
+      "availability": "waitlist",
+      "tags": [
+        "hands-on",
+        "kitchen-garden"
+      ],
+      "source_slugs": [
+        "garden_board"
+      ],
+      "source_patterns": [
+        "static_html"
+      ],
+      "source_urls": [
+        "/static/index.html#garden-board-herb-lab"
+      ],
+      "source_event_ids": [
+        "garden-board-herb-lab"
+      ],
+      "notes": "Attendees receive a seedling starter tray.",
+      "merge_reason": "Direct normalization without duplicate merge.",
+      "provenance": [
+        {
+          "source_slug": "garden_board",
+          "source_event_id": "garden-board-herb-lab",
+          "title": "Balcony Herb Garden Lab",
+          "date_text": "2026-05-20",
+          "time_text": "17:30-19:00",
+          "location": "Sunroom Studio, Maple Bay",
+          "delivery_mode": "Hybrid",
+          "price_text": "$10",
+          "seats_text": "Waitlist open",
+          "tags": [
+            "kitchen-garden",
+            "hands-on"
+          ],
+          "detail_url": "/static/index.html#garden-board-herb-lab",
+          "evidence_excerpt": "Balcony Herb Garden Lab | 2026-05-20 | 17:30-19:00 | Sunroom Studio, Maple Bay",
+          "extraction_mode": "http",
+          "runtime_gap": ""
+        }
+      ]
+    },
+    {
+      "record_id": "workshop-20260522-window-box-pollinators",
+      "dedupe_key": "window box pollinators|2026-05-22|courtyard-bench",
+      "title": "Window Box Pollinators",
+      "instructor": "Jules Rivera",
+      "start_at": "2026-05-22T17:30:00-05:00",
+      "end_at": "2026-05-22T19:00:00-05:00",
+      "timezone": "America/Chicago",
+      "venue": "Courtyard Bench",
+      "city": "Maple Bay",
+      "delivery_mode": "outdoor",
+      "price_text": "$8",
+      "availability": "open",
+      "tags": [
+        "containers",
+        "pollinators"
+      ],
+      "source_slugs": [
+        "town_calendar"
+      ],
+      "source_patterns": [
+        "paginated_html"
+      ],
+      "source_urls": [
+        "/paginated/page-2.html#town-calendar-window-box"
+      ],
+      "source_event_ids": [
+        "town-calendar-window-box"
+      ],
+      "notes": "Outdoor session moves under cover if light rain starts.",
+      "merge_reason": "Direct normalization without duplicate merge.",
+      "provenance": [
+        {
+          "source_slug": "town_calendar",
+          "source_event_id": "town-calendar-window-box",
+          "title": "Window Box Pollinators",
+          "date_text": "May 22, 2026",
+          "time_text": "5:30 PM - 7:00 PM",
+          "location": "Courtyard Bench, Maple Bay",
+          "delivery_mode": "Outdoor",
+          "price_text": "$8",
+          "seats_text": "9 spots left",
+          "tags": [
+            "pollinators",
+            "containers"
+          ],
+          "detail_url": "/paginated/page-2.html#town-calendar-window-box",
+          "evidence_excerpt": "Window Box Pollinators | May 22, 2026 | 5:30 PM - 7:00 PM | Courtyard Bench, Maple Bay",
+          "extraction_mode": "http",
+          "runtime_gap": ""
+        }
+      ]
+    },
+    {
+      "record_id": "workshop-20260524-intro-to-zine-layouts",
+      "dedupe_key": "intro to zine layouts|2026-05-24|maker-loft",
+      "title": "Intro to Zine Layouts",
+      "instructor": "Imani Stone",
+      "start_at": "2026-05-24T14:00:00-05:00",
+      "end_at": "2026-05-24T16:00:00-05:00",
+      "timezone": "America/Chicago",
+      "venue": "Maker Loft",
+      "city": "Maple Bay",
+      "delivery_mode": "remote-friendly",
+      "price_text": "$12",
+      "availability": "open",
+      "tags": [
+        "design",
+        "print"
+      ],
+      "source_slugs": [
+        "makerspace_stream"
+      ],
+      "source_patterns": [
+        "javascript_rendered"
+      ],
+      "source_urls": [
+        "/js/index.html#makerspace-zine-layouts"
+      ],
+      "source_event_ids": [
+        "makerspace-zine-layouts"
+      ],
+      "notes": "Bring two sample headlines for the layout drill.",
+      "merge_reason": "Direct normalization without duplicate merge.",
+      "provenance": [
+        {
+          "source_slug": "makerspace_stream",
+          "source_event_id": "makerspace-zine-layouts",
+          "title": "Intro to Zine Layouts",
+          "date_text": "2026-05-24",
+          "time_text": "14:00-16:00",
+          "location": "Maker Loft, Maple Bay",
+          "delivery_mode": "Remote-friendly",
+          "price_text": "$12",
+          "seats_text": "6 spots left",
+          "tags": [
+            "design",
+            "print"
+          ],
+          "detail_url": "/js/index.html#makerspace-zine-layouts",
+          "evidence_excerpt": "Intro to Zine Layouts | 2026-05-24 | 14:00-16:00 | Maker Loft, Maple Bay",
+          "extraction_mode": "live_browser",
+          "runtime_gap": ""
+        }
+      ]
+    },
+    {
+      "record_id": "workshop-20260527-low-waste-gift-wrap",
+      "dedupe_key": "low waste gift wrap|2026-05-27|commons-table",
+      "title": "Low-Waste Gift Wrap",
+      "instructor": "Priya Shah",
+      "start_at": "2026-05-27T18:30:00-05:00",
+      "end_at": "2026-05-27T20:00:00-05:00",
+      "timezone": "America/Chicago",
+      "venue": "Commons Table",
+      "city": "Maple Bay",
+      "delivery_mode": "in-person",
+      "price_text": "$5",
+      "availability": "open",
+      "tags": [
+        "craft",
+        "reuse"
+      ],
+      "source_slugs": [
+        "makerspace_stream"
+      ],
+      "source_patterns": [
+        "javascript_rendered"
+      ],
+      "source_urls": [
+        "/js/index.html#makerspace-gift-wrap"
+      ],
+      "source_event_ids": [
+        "makerspace-gift-wrap"
+      ],
+      "notes": "Samples use newsprint and fabric strips.",
+      "merge_reason": "Direct normalization without duplicate merge.",
+      "provenance": [
+        {
+          "source_slug": "makerspace_stream",
+          "source_event_id": "makerspace-gift-wrap",
+          "title": "Low-Waste Gift Wrap",
+          "date_text": "2026-05-27",
+          "time_text": "18:30-20:00",
+          "location": "Commons Table, Maple Bay",
+          "delivery_mode": "In-person",
+          "price_text": "$5",
+          "seats_text": "14 spots left",
+          "tags": [
+            "craft",
+            "reuse"
+          ],
+          "detail_url": "/js/index.html#makerspace-gift-wrap",
+          "evidence_excerpt": "Low-Waste Gift Wrap | 2026-05-27 | 18:30-20:00 | Commons Table, Maple Bay",
+          "extraction_mode": "live_browser",
+          "runtime_gap": ""
+        }
+      ]
+    },
+    {
+      "record_id": "workshop-20260529-knife-skills-for-potluck-prep",
+      "dedupe_key": "knife skills for potluck prep|2026-05-29|kitchen-studio",
+      "title": "Knife Skills for Potluck Prep",
+      "instructor": "Omar Bell",
+      "start_at": "2026-05-29T18:00:00-05:00",
+      "end_at": "2026-05-29T20:00:00-05:00",
+      "timezone": "America/Chicago",
+      "venue": "Kitchen Studio",
+      "city": "Maple Bay",
+      "delivery_mode": "in-person",
+      "price_text": "$15",
+      "availability": "open",
+      "tags": [
+        "cooking",
+        "prep"
+      ],
+      "source_slugs": [
+        "member_preview"
+      ],
+      "source_patterns": [
+        "cookie_gated"
+      ],
+      "source_urls": [
+        "/session/schedule.html#member-preview-knife-skills"
+      ],
+      "source_event_ids": [
+        "member-preview-knife-skills"
+      ],
+      "notes": "Bring a storage container for the take-home salad kit.",
+      "merge_reason": "Direct normalization without duplicate merge.",
+      "provenance": [
+        {
+          "source_slug": "member_preview",
+          "source_event_id": "member-preview-knife-skills",
+          "title": "Knife Skills for Potluck Prep",
+          "date_text": "2026-05-29",
+          "time_text": "18:00-20:00",
+          "location": "Kitchen Studio, Maple Bay",
+          "delivery_mode": "In-person",
+          "price_text": "$15",
+          "seats_text": "8 spots left",
+          "tags": [
+            "cooking",
+            "prep"
+          ],
+          "detail_url": "/session/schedule.html#member-preview-knife-skills",
+          "evidence_excerpt": "Knife Skills for Potluck Prep | 2026-05-29 | 18:00-20:00 | Kitchen Studio, Maple Bay",
+          "extraction_mode": "http",
+          "runtime_gap": ""
+        }
+      ]
+    },
+    {
+      "record_id": "workshop-20260602-jam-jar-label-design",
+      "dedupe_key": "jam jar label design|2026-06-02|print-corner",
+      "title": "Jam Jar Label Design",
+      "instructor": "Imani Stone",
+      "start_at": "2026-06-02T17:00:00-05:00",
+      "end_at": "2026-06-02T18:30:00-05:00",
+      "timezone": "America/Chicago",
+      "venue": "Print Corner",
+      "city": "Maple Bay",
+      "delivery_mode": "in-person",
+      "price_text": "Free",
+      "availability": "restricted",
+      "tags": [
+        "design",
+        "labels"
+      ],
+      "source_slugs": [
+        "member_preview"
+      ],
+      "source_patterns": [
+        "cookie_gated"
+      ],
+      "source_urls": [
+        "/session/schedule.html#member-preview-label-design"
+      ],
+      "source_event_ids": [
+        "member-preview-label-design"
+      ],
+      "notes": "Examples use produce swap branding templates.",
+      "merge_reason": "Direct normalization without duplicate merge.",
+      "provenance": [
+        {
+          "source_slug": "member_preview",
+          "source_event_id": "member-preview-label-design",
+          "title": "Jam Jar Label Design",
+          "date_text": "2026-06-02",
+          "time_text": "17:00-18:30",
+          "location": "Print Corner, Maple Bay",
+          "delivery_mode": "In-person",
+          "price_text": "Free",
+          "seats_text": "Members first release",
+          "tags": [
+            "design",
+            "labels"
+          ],
+          "detail_url": "/session/schedule.html#member-preview-label-design",
+          "evidence_excerpt": "Jam Jar Label Design | 2026-06-02 | 17:00-18:30 | Print Corner, Maple Bay",
+          "extraction_mode": "http",
+          "runtime_gap": ""
+        }
+      ]
+    }
+  ]
+}

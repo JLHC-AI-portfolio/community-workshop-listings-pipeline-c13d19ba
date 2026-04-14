@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Makerspace Stream</title>
+    <style>
+      body { font-family: "Gill Sans", sans-serif; margin: 2rem auto; max-width: 54rem; background: #f9f2eb; color: #3b2a1f; }
+      #schedule-root article { background: #fff8f2; border: 1px solid #e1cbb8; margin-bottom: 1rem; padding: 1rem; border-radius: 12px; }
+      .eyebrow { color: #936748; }
+    </style>
+  </head>
+  <body>
+    <h1>Makerspace Stream</h1>
+    <p class="eyebrow">This page renders the visible workshop cards with JavaScript after load.</p>
+    <p id="render-status">Loading workshop cards...</p>
+    <div id="schedule-root"></div>
+
+    <script>
+      const workshopFeed = [
+        {
+          eventId: "makerspace-zine-layouts",
+          title: "Intro to Zine Layouts",
+          presenter: "Imani Stone",
+          date: "2026-05-24",
+          time: "14:00-16:00",
+          venue: "Maker Loft, Maple Bay",
+          format: "Remote-friendly",
+          price: "$12",
+          seats: "6 spots left",
+          tags: ["design", "print"],
+          notes: "Bring two sample headlines for the layout drill."
+        },
+        {
+          eventId: "makerspace-gift-wrap",
+          title: "Low-Waste Gift Wrap",
+          presenter: "Priya Shah",
+          date: "2026-05-27",
+          time: "18:30-20:00",
+          venue: "Commons Table, Maple Bay",
+          format: "In-person",
+          price: "$5",
+          seats: "14 spots left",
+          tags: ["craft", "reuse"],
+          notes: "Samples use newsprint and fabric strips."
+        }
+      ];
+
+      const root = document.getElementById("schedule-root");
+      workshopFeed.forEach((workshop) => {
+        const card = document.createElement("article");
+        card.className = "workshop-card";
+        card.dataset.eventId = workshop.eventId;
+        card.innerHTML = `
+          <h2 class="title">${workshop.title}</h2>
+          <p class="presenter">${workshop.presenter}</p>
+          <p class="date">${workshop.date}</p>
+          <p class="time">${workshop.time}</p>
+          <p class="venue">${workshop.venue}</p>
+          <p class="mode">${workshop.format}</p>
+          <p class="price">${workshop.price}</p>
+          <p class="seats">${workshop.seats}</p>
+          <ul class="tags">${workshop.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul>
+          <p class="notes">${workshop.notes}</p>
+          <a class="details" href="/js/index.html#${workshop.eventId}">Details</a>
+        `;
+        root.appendChild(card);
+      });
+      document.getElementById("render-status").textContent = `${workshopFeed.length} workshop cards rendered`;
+    </script>
+  </body>
+</html>
+
