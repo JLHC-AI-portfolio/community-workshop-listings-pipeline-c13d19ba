@@ -1,6 +1,8 @@
-# Community Workshop Listings Pipeline
+# Web Listings Extraction & Normalization Pipeline
 
-This Python workflow collects four community workshop sites into one normalized catalog at `artifacts/latest/workshop_catalog.csv` and one HTML report that makes crawl results, skipped rows, retries, and merge decisions easy to inspect.
+This Python workflow collects heterogeneous website listings into one normalized catalog, with traceable merges, skipped-row handling, retries, CSV/JSON exports, and an inspectable HTML QA report.
+
+It collects four community workshop sites into one normalized catalog at `artifacts/latest/workshop_catalog.csv` and one HTML report that makes crawl results, skipped rows, retries, and merge decisions easy to inspect.
 
 The same run covers static HTML, pagination, browser-rendered listings, and cookie-gated pages through checked-in workshop fixtures, so the pipeline stays repeatable while still exposing the brittle points that matter in a real crawl.
 
